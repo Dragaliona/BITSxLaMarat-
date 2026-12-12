@@ -1,3 +1,8 @@
 build/
 .qmake.stash
 Makefile
+data/F_PROACT_ALSFRS.csv
+data/F_PROACT_DEMOGRAPHICS.csv
+data/F_PROACT_FVC.csv
+data/F_PROACT_SVC.csv
+data/F_PROACT_VITALSIGNS.csv
