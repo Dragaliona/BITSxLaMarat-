@@ -4,6 +4,7 @@
  */
 package local.migmigbyte.bits.forms;
 
+import java.awt.Color;
 import local.migmigbyte.bits.helpers.CxxComms;
 
 /**
@@ -25,6 +26,29 @@ public class FrameMain extends javax.swing.JFrame {
                 sb.append(key).append(": ").append(val).append("\n");
             });
             txtResumDia.setText(sb.toString());
+            Color color;
+            switch(success.getOrDefault("RESP_RISK", "UNKNOWN")) {
+                case "GREEN" -> {
+                    color = Color.GREEN;
+                }
+                
+                case "YELLOW" -> {
+                    color = Color.YELLOW;
+                }
+                
+                case "RED" -> {
+                    color = Color.RED;
+                }
+                
+                default -> {
+                    color = Color.WHITE;
+                }
+                
+                
+            }
+            
+            txtVeredicte.setBackground(color);
+            
             
         }, fail -> {
         
