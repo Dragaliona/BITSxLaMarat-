@@ -395,5 +395,4 @@ int main(int argc, char* argv[]) {
 
     std::cout << "Fet! Pacients valids processats: " << valid_patients
               << " | Visites totals exportades: " << total_visits << "\n";
-    return 0;
 }
