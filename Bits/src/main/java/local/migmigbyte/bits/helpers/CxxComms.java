@@ -20,7 +20,7 @@ import javax.swing.SwingUtilities;
  * @author Marcel, Gemini Hidrogen
  * 
  * API for C++ <--> Java communication:
- *      "proc" n {rows} --> Process data from user.
+ *      proc|n|row|...|row|EOF --> Process data from user.
  *          Returns: Serialized class of data result
  * 
  * Aaand it's actually just that!     
