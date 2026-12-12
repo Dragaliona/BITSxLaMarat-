@@ -26,15 +26,34 @@ struct Patient {
     int subgroup = 4; // Per defecte: Espinal Lent
     std::vector<RawEvent> events;
 };
-// Neteja espais i cometes
+
+// Neteja BOM UTF-8 d'Excel, espais, salts \r i cometes
 std::string trim(const std::string& s) {
     size_t start = 0;
+    if (s.size() >= 3 &&
+        (unsigned char)s[0] == 0xEF &&
+        (unsigned char)s[1] == 0xBB &&
+        (unsigned char)s[2] == 0xBF) {
+        start = 3;
+    }
     while (start < s.size() && (std::isspace((unsigned char)s[start]) || s[start] == '"')) start++;
     size_t end = s.size();
     while (end > start && (std::isspace((unsigned char)s[end - 1]) || s[end - 1] == '"')) end--;
     return s.substr(start, end - start);
 }
 
+bool to_double(const std::string& s, double& out) {
+    std::string t = trim(s);
+    if (t.empty() || t == "-" || t == "NA" || t == "na" || t == "Normal") return false;
+    std::replace(t.begin(), t.end(), ',', '.'); // Per si Excel ha posat comes decimals
+    try {
+        size_t idx = 0;
+        out = std::stod(t, &idx);
+        return idx > 0 && std::isfinite(out);
+    } catch (...) {
+        return false;
+    }
+}
 // Normalitza noms de columna ("Site of onset" -> "site_of_onset")
 std::string norm_col(const std::string& s) {
     std::string t = trim(s);
@@ -69,18 +88,6 @@ std::vector<std::string> split_csv(const std::string& line, char sep = ',') {
     return cols;
 }
 
-bool to_double(const std::string& s, double& out) {
-    std::string t = trim(s);
-    if (t.empty() || t == "-" || t == "NA" || t == "na" || t == "Normal") return false;
-    try {
-        size_t idx = 0;
-        out = std::stod(t, &idx);
-        return idx > 0 && std::isfinite(out);
-    } catch (...) {
-        return false;
-    }
-}
-
 char detect_separator(const std::string& header_line) {
     int commas = std::count(header_line.begin(), header_line.end(), ',');
     int semis  = std::count(header_line.begin(), header_line.end(), ';');
@@ -99,6 +106,11 @@ int find_col(const std::unordered_map<std::string, int>& h, const std::vector<st
     for (const auto& c : candidates) {
         auto it = h.find(c);
         if (it != h.end()) return it->second;
+    }
+    for (const auto& c : candidates) {
+        for (const auto& kv : h) {
+            if (kv.first.find(c) != std::string::npos) return kv.second;
+        }
     }
     return -1;
 }
@@ -127,6 +139,7 @@ int main(int argc, char* argv[]) {
             int c_id  = find_col(h, {"subjectid", "subject_id"});
             int c_age = find_col(h, {"age"});
             int c_sex = find_col(h, {"sex", "gender"});
+
             while (std::getline(in, line)) {
                 auto cols = split_csv(line, sep);
                 if (c_id < 0 || c_id >= (int)cols.size() || cols[c_id].empty()) continue;
@@ -179,11 +192,13 @@ int main(int argc, char* argv[]) {
             int c_swal   = find_col(h, {"swallowing"});
             int c_saliv  = find_col(h, {"salivation"});
             int c_speech = find_col(h, {"speech"});
-            int c_gastro = find_col(h, {"cutting_with_gastrostomy"});
+            int c_gastro = find_col(h, {"with_gastrostomy"});
             int c_dysp   = find_col(h, {"dyspnea"});
             int c_ortho  = find_col(h, {"orthopnea"});
             int c_rins   = find_col(h, {"respiratory_insufficiency"});
             int c_resp   = find_col(h, {"respiratory"});
+            // Al bloc ALSFRS:
+            std::cout << "[DEBUG ALSFRS] c_id=" << c_id << " c_delta=" << c_delta << " c_swal=" << c_swal << "\n";
 
             while (std::getline(in, line)) {
                 auto cols = split_csv(line, sep);
@@ -230,6 +245,8 @@ int main(int argc, char* argv[]) {
             int c_delta = find_col(h, {"forced_vital_capacity_delta", "fvc_delta", "delta"});
             int c_lit   = find_col(h, {"subject_liters"});
             int c_norm  = find_col(h, {"subject_normal"});
+            // Al bloc FVC:
+            std::cout << "[DEBUG FVC] c_id=" << c_id << " c_delta=" << c_delta << " c_lit=" << c_lit << " c_norm=" << c_norm << "\n";
             while (std::getline(in, line)) {
                 auto cols = split_csv(line, sep);
                 double delta, lit, norm;
@@ -260,6 +277,8 @@ int main(int argc, char* argv[]) {
             int c_delta = find_col(h, {"vital_signs_delta", "delta"});
             int c_w     = find_col(h, {"weight"});
             int c_unit  = find_col(h, {"weight_units", "weight_unit"});
+            // Al bloc VITAL SIGNS:
+            std::cout << "[DEBUG VITAL] c_id=" << c_id << " c_delta=" << c_delta << " c_w=" << c_w << "\n";
             while (std::getline(in, line)) {
                 auto cols = split_csv(line, sep);
                 double delta, w;
