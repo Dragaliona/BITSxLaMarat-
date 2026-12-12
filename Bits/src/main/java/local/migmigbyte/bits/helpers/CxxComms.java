@@ -21,7 +21,8 @@ import javax.swing.SwingUtilities;
  * 
  * API for C++ <--> Java communication:
  *      proc|n|row|...|row|EOF --> Process data from user.
- *          Returns: Serialized class of data result
+ *      We keep doing acks    
+ *      Returns: Serialized class of data result
  * 
  * Aaand it's actually just that!     
  * 
