@@ -10,7 +10,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
-import java.util.TreeMap;
+import java.util.HashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
@@ -35,7 +35,7 @@ public class CxxComms {
     private BufferedReader fromCpp;
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
-    private CxxComms() throws IOException {
+    private CxxComms() {
         // Point to your compiled C++ binary
         //ProcessBuilder pb = new ProcessBuilder("./backend_cpp");
         //pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
@@ -44,7 +44,7 @@ public class CxxComms {
         
     }
 
-    public static synchronized CxxComms getInstance() throws IOException {
+    public static synchronized CxxComms getInstance() {
         if (instance == null || !instance.process.isAlive()) {
             instance = new CxxComms();
         }
@@ -59,15 +59,14 @@ public class CxxComms {
         return fromCpp.readLine(); // Blocks until C++ prints a '\n' and flushes
     }
     
-    public void fetchPatientData(String patientID, Consumer<TreeMap<String, String>> onSuccess, Consumer<Exception> onError) {
+    public void fetchPatientData(String patientID, Consumer<HashMap<String, String>> onSuccess, Consumer<Exception> onError) {
         executor.submit(() -> {
             try {
-                ProcessBuilder pb = new ProcessBuilder("./predictor", patientID);
+                ProcessBuilder pb = new ProcessBuilder("../build/predictor", patientID);
                 pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
-                toCpp = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.UTF_8));
                 process = pb.start();
 
-                TreeMap<String, String> reply = processPredictorOutput(
+                HashMap<String, String> reply = processPredictorOutput(
                         new BufferedReader(
                                 new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8)
                         )
@@ -78,13 +77,14 @@ public class CxxComms {
                 
                 SwingUtilities.invokeLater(() -> onSuccess.accept(reply));
             } catch (Exception e) {
-                SwingUtilities.invokeLater(() -> onError.accept(e));
+                //SwingUtilities.invokeLater(() -> onError.accept(e));
+                e.printStackTrace();
             }
         });
     }
     
-    private TreeMap<String, String> processPredictorOutput(BufferedReader from) {
-        TreeMap<String, String> map = new TreeMap<>();
+    private HashMap<String, String> processPredictorOutput(BufferedReader from) {
+        HashMap<String, String> map = new HashMap<>();
         
         from.lines().forEach(str -> {
             String[] entry = str.split("=");

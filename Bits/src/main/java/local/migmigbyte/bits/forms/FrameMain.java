@@ -4,6 +4,8 @@
  */
 package local.migmigbyte.bits.forms;
 
+import local.migmigbyte.bits.helpers.CxxComms;
+
 /**
  *
  * @author Marcel
@@ -17,6 +19,17 @@ public class FrameMain extends javax.swing.JFrame {
      */
     public FrameMain() {
         initComponents();
+        CxxComms.getInstance().fetchPatientData("DEMO_NOU", success -> {
+            StringBuilder sb = new StringBuilder();
+            success.forEach((key, val) -> {
+                sb.append(key).append(": ").append(val).append("\n");
+            });
+            txtResumDia.setText(sb.toString());
+            
+        }, fail -> {
+        
+        
+        });
     }
 
     /**
@@ -42,6 +55,7 @@ public class FrameMain extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("BitsxLaMarató");
 
+        txtResumDia.setEditable(false);
         txtResumDia.setColumns(20);
         txtResumDia.setRows(5);
         jScrollPane1.setViewportView(txtResumDia);

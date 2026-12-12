@@ -30,7 +30,7 @@ public class CSVHelper {
         StringBuilder sb = new StringBuilder();
         
         
-        sb.append(CSVRow.CSV_HEADER);
+        sb.append(CSVRow.CSV_HEADER).append(",");
         rows.forEach(entry -> {
             sb.append("\n").append(entry);
         
