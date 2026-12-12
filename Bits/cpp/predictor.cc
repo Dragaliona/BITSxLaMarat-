@@ -24,7 +24,7 @@ struct PredResult {
 
 PredResult run_wls_shrinkage(const std::vector<Point>& pts, const Prior& prior,
                              double warn_thresh, double crit_thresh,
-                             double lambda = 0.0077, double k = 2.0, double z = 1.0) {
+                             double lambda = 0.002567, double k = 2.00, double z = 2.50) {
     PredResult res;
     if (pts.empty()) { res.risk = "UNKNOWN"; return res; }
 
@@ -103,20 +103,23 @@ std::string format_projection(const PredResult& r) {
 }
 
 int main(int argc, char* argv[]) {
-    if (argc < 2) {
+    if (argc < 4) {
         std::cout << "STATUS=ERROR\n";
-        std::cout << "MESSAGE=Falta l'identificador del pacient (SubjectID).\n";
+        std::cout << "MESSAGE=Arguments insuficients. Us: ./predictor <priors_path> <csv_path> <SubjectID> [visita...]\n";
         return 0;
     }
-    std::string target_id = argv[1];
 
-    // 1. Carregar priors.txt
+    std::string priors_path = argv[1];
+    std::string csv_path    = argv[2];
+    std::string target_id   = argv[3];
+
+    // 1. Carregar priors des del path passat per argument
     std::unordered_map<int, std::unordered_map<std::string, Prior>> priors;
     {
-        std::ifstream pin("priors.txt");
+        std::ifstream pin(priors_path);
         if (!pin) {
             std::cout << "STATUS=ERROR\n";
-            std::cout << "MESSAGE=No s'ha trobat el fitxer priors.txt al servidor.\n";
+            std::cout << "MESSAGE=No s'ha trobat el fitxer de priors a: " << priors_path << "\n";
             return 0;
         }
         int g; std::string m; double mean_s, std_s; int cnt;
@@ -125,7 +128,7 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    // 2. Cercar el pacient a patients_clean.csv
+    // 2. Cercar el pacient al CSV passat per argument
     bool patient_exists = false;
     int subgroup = 4, age = -1, has_gastro = 0;
     std::string sex = "Unknown";
@@ -133,10 +136,10 @@ int main(int argc, char* argv[]) {
     std::vector<Point> s_iresp, s_fvc, s_ieat, s_swal, s_wpct;
 
     {
-        std::ifstream in("patients_clean.csv");
+        std::ifstream in(csv_path);
         if (!in) {
             std::cout << "STATUS=ERROR\n";
-            std::cout << "MESSAGE=No s'ha trobat la base de dades patients_clean.csv.\n";
+            std::cout << "MESSAGE=No s'ha trobat la base de dades CSV a: " << csv_path << "\n";
             return 0;
         }
         std::string line;
@@ -152,7 +155,7 @@ int main(int argc, char* argv[]) {
             subgroup = std::stoi(c[1]);
             age = std::stoi(c[2]);
             sex = c[3];
-            double day = std::stod(c[4]);
+            double day   = std::stod(c[4]);
             double fvc   = std::stod(c[5]);
             double iresp = std::stod(c[7]);
             double swal  = std::stod(c[8]);
@@ -171,7 +174,7 @@ int main(int argc, char* argv[]) {
     }
 
     // Validació d'existència abans de fer cap càlcul o escriptura
-    bool is_creation_call = (argc >= 11); // Porta Subgroup, Age i Sex
+    bool is_creation_call = (argc >= 13); // Porta Subgroup, Age i Sex als args 10, 11, 12
 
     if (!patient_exists && !is_creation_call) {
         std::cout << "STATUS=NOT_FOUND\n";
@@ -188,18 +191,18 @@ int main(int argc, char* argv[]) {
     }
 
     // 3. Nova visita (Simulació, Guardat en pacient existent o Alta de pacient nou)
-    if (argc >= 7) {
-        double sim_day  = std::stod(argv[2]);
-        double sim_fvc  = std::stod(argv[3]);
-        double sim_rals = std::stod(argv[4]);
-        double sim_swal = std::stod(argv[5]);
-        double sim_wkg  = std::stod(argv[6]);
-        bool save_to_db = (argc >= 8 && std::stoi(argv[7]) == 1);
+    if (argc >= 9) {
+        double sim_day  = std::stod(argv[4]);
+        double sim_fvc  = std::stod(argv[5]);
+        double sim_rals = std::stod(argv[6]);
+        double sim_swal = std::stod(argv[7]);
+        double sim_wkg  = std::stod(argv[8]);
+        bool save_to_db = (argc >= 10 && std::stoi(argv[9]) == 1);
 
         if (is_creation_call) {
-            subgroup = std::stoi(argv[8]);
-            age      = std::stoi(argv[9]);
-            sex      = argv[10];
+            subgroup = std::stoi(argv[10]);
+            age      = std::stoi(argv[11]);
+            sex      = argv[12];
             if (subgroup < 1 || subgroup > 4) {
                 std::cout << "STATUS=ERROR\n";
                 std::cout << "MESSAGE=El subgrup clinic ha de ser un valor entre 1 i 4.\n";
@@ -242,7 +245,7 @@ int main(int argc, char* argv[]) {
         std::sort(s_ieat.begin(), s_ieat.end(), by_day);
 
         if (save_to_db && (is_creation_call || new_iresp >= 0 || new_ieat >= 0)) {
-            std::ofstream db_out("patients_clean.csv", std::ios::app);
+            std::ofstream db_out(csv_path, std::ios::app);
             if (db_out) {
                 db_out << target_id << "," << subgroup << "," << age << "," << sex << ","
                        << (int)std::round(sim_day) << "," << sim_fvc << "," << sim_rals << "," << new_iresp << ","
