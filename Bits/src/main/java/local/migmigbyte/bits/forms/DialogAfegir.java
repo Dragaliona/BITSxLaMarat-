@@ -32,6 +32,7 @@ public class DialogAfegir extends javax.swing.JDialog {
         jLabel1 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Afegir vistia");
 
         jLabel1.setText("Aquest es el diàleg per afegir dades!");
 

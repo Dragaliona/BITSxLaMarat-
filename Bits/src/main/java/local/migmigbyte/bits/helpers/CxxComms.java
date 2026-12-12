@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
+import java.util.TreeMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
@@ -36,12 +37,11 @@ public class CxxComms {
 
     private CxxComms() throws IOException {
         // Point to your compiled C++ binary
-        ProcessBuilder pb = new ProcessBuilder("./backend_cpp");
-        pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
-        process = pb.start();
+        //ProcessBuilder pb = new ProcessBuilder("./backend_cpp");
+        //pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
+        //process = pb.start();
 
-        toCpp = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.UTF_8));
-        fromCpp = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8));
+        
     }
 
     public static synchronized CxxComms getInstance() throws IOException {
@@ -58,18 +58,44 @@ public class CxxComms {
         toCpp.flush(); // Critical: pushes bytes into pipe immediately
         return fromCpp.readLine(); // Blocks until C++ prints a '\n' and flushes
     }
-
-    // Safe helper to call directly from Swing button clicks
-    public void sendAsync(String command, Consumer<String> onSuccess, Consumer<Exception> onError) {
+    
+    public void fetchPatientData(String patientID, Consumer<TreeMap<String, String>> onSuccess, Consumer<Exception> onError) {
         executor.submit(() -> {
             try {
-                String reply = sendCommand(command);
+                ProcessBuilder pb = new ProcessBuilder("./predictor", patientID);
+                pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
+                toCpp = new BufferedWriter(new OutputStreamWriter(process.getOutputStream(), StandardCharsets.UTF_8));
+                process = pb.start();
+
+                TreeMap<String, String> reply = processPredictorOutput(
+                        new BufferedReader(
+                                new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8)
+                        )
+                );
+                
+                
+                process.waitFor();
+                
                 SwingUtilities.invokeLater(() -> onSuccess.accept(reply));
             } catch (Exception e) {
                 SwingUtilities.invokeLater(() -> onError.accept(e));
             }
         });
     }
+    
+    private TreeMap<String, String> processPredictorOutput(BufferedReader from) {
+        TreeMap<String, String> map = new TreeMap<>();
+        
+        from.lines().forEach(str -> {
+            String[] entry = str.split("=");
+            map.put(entry[0], entry[1]);
+        });
+        
+        
+        return map;
+        
+    }
+   
     
     
 }

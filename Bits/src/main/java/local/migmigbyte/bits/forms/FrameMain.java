@@ -33,8 +33,14 @@ public class FrameMain extends javax.swing.JFrame {
         lblResum = new javax.swing.JLabel();
         btnIntrodueix = new javax.swing.JButton();
         btnEstadistiques = new javax.swing.JButton();
+        lblVeredicte = new javax.swing.JLabel();
+        txtVeredicte = new javax.swing.JTextField();
+        panelDate = new javax.swing.JPanel();
+        lblDate = new javax.swing.JLabel();
+        lblTxtDate = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("BitsxLaMarató");
 
         txtResumDia.setColumns(20);
         txtResumDia.setRows(5);
@@ -49,6 +55,37 @@ public class FrameMain extends javax.swing.JFrame {
         btnEstadistiques.setText("Estadístiques");
         btnEstadistiques.addActionListener(this::btnEstadistiquesActionPerformed);
 
+        lblVeredicte.setText("Veredicte");
+
+        txtVeredicte.setEditable(false);
+        txtVeredicte.setBackground(new java.awt.Color(50, 242, 50));
+        txtVeredicte.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        txtVeredicte.setText("Tot correcte!");
+
+        lblDate.setText("Finestra");
+
+        lblTxtDate.setText("10-10-2027 al 12-11-2027");
+
+        javax.swing.GroupLayout panelDateLayout = new javax.swing.GroupLayout(panelDate);
+        panelDate.setLayout(panelDateLayout);
+        panelDateLayout.setHorizontalGroup(
+            panelDateLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelDateLayout.createSequentialGroup()
+                .addComponent(lblDate)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(lblTxtDate)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        panelDateLayout.setVerticalGroup(
+            panelDateLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelDateLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelDateLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblDate)
+                    .addComponent(lblTxtDate))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -59,26 +96,38 @@ public class FrameMain extends javax.swing.JFrame {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnEstadistiques))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(lblVeredicte)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtVeredicte))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnEstadistiques)
+                                .addGap(0, 0, Short.MAX_VALUE))
+                            .addComponent(panelDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(lblResum))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
+                .addComponent(lblResum)
+                .addGap(2, 2, 2)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(lblVeredicte)
+                            .addComponent(txtVeredicte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(31, 31, 31)
+                        .addComponent(panelDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 163, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnEstadistiques)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblResum)
-                        .addGap(2, 2, 2)
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 269, Short.MAX_VALUE)))
+                    .addComponent(jScrollPane1))
                 .addContainerGap())
         );
 
@@ -129,7 +178,12 @@ public class FrameMain extends javax.swing.JFrame {
     private javax.swing.JButton btnEstadistiques;
     private javax.swing.JButton btnIntrodueix;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblResum;
+    private javax.swing.JLabel lblTxtDate;
+    private javax.swing.JLabel lblVeredicte;
+    private javax.swing.JPanel panelDate;
     private javax.swing.JTextArea txtResumDia;
+    private javax.swing.JTextField txtVeredicte;
     // End of variables declaration//GEN-END:variables
 }

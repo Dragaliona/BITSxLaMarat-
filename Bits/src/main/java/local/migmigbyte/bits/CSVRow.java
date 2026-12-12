@@ -13,7 +13,7 @@ public class CSVRow {
     
     public static String CSV_HEADER = "SubjectID,Subgroup,Age,Sex,Day,FVC_pct,Resp_ALSFRS,Index_Resp,Swallowing,Weight_kg,Weight_pct,Index_Eat,Has_Gastrostomy";     
     
-    public int subjectID;
+    public String subjectID;
     public int subgroup;
     public int age;
     public String sex;
@@ -27,7 +27,7 @@ public class CSVRow {
     public double index_Eat;
     public boolean has_Gastrostomy;
 
-    public CSVRow(int subjectID, int subgroup,
+    public CSVRow(String subjectID, int subgroup,
             int age, String sex,
             int day, double fvc_pct,
             double resp_ALSFRS, double index_Resp,
@@ -53,7 +53,7 @@ public class CSVRow {
     public CSVRow(String str) {
         String[] components = str.split(",");
         
-        subjectID = Integer.parseInt(components[0]);
+        subjectID = components[0];
         subgroup = Integer.parseInt(components[1]);
         age = Integer.parseInt(components[2]);
         sex = components[3];

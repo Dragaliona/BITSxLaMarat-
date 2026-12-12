@@ -33,6 +33,7 @@ public class DialogEstadistiques extends javax.swing.JDialog {
         txtEstadistiques = new javax.swing.JTextArea();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Estadístiques");
 
         txtEstadistiques.setColumns(20);
         txtEstadistiques.setRows(5);
