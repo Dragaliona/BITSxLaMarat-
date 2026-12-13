@@ -10,7 +10,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.Consumer;
@@ -62,7 +64,7 @@ public class CxxComms {
     public void fetchPatientData(String patientID, Consumer<HashMap<String, String>> onSuccess, Consumer<Exception> onError) {
         executor.submit(() -> {
             try {
-                ProcessBuilder pb = new ProcessBuilder("../build/predictor", patientID);
+                ProcessBuilder pb = new ProcessBuilder("../build/predictor", "./priors.txt", "patients_clean.csv", patientID);
                 pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
                 process = pb.start();
 
@@ -94,6 +96,56 @@ public class CxxComms {
         
         return map;
         
+    }
+
+    public void addNewPatient(List<String> parameters, Consumer<HashMap<String, String>> onSuccess, Consumer<Exception> onError) {
+        executor.submit(() -> {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(parameters);
+                pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
+                process = pb.start();
+
+                HashMap<String, String> reply = processPredictorOutput(
+                        new BufferedReader(
+                                new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8)
+                        )
+                );
+                
+                
+                process.waitFor();
+                
+                SwingUtilities.invokeLater(() -> onSuccess.accept(reply));
+            } catch (Exception e) {
+                //SwingUtilities.invokeLater(() -> onError.accept(e));
+                e.printStackTrace();
+            }
+        });
+        //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    public void addNewData(List<String> parameters, Consumer<HashMap<String, String>> onSuccess, Consumer<Exception> onError) {
+        executor.submit(() -> {
+            try {
+                ProcessBuilder pb = new ProcessBuilder(parameters);
+                pb.redirectErrorStream(true); // Merges std::cerr into std::cout so stderr buffer never deadlocks
+                process = pb.start();
+
+                HashMap<String, String> reply = processPredictorOutput(
+                        new BufferedReader(
+                                new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8)
+                        )
+                );
+                
+                
+                process.waitFor();
+                
+                SwingUtilities.invokeLater(() -> onSuccess.accept(reply));
+            } catch (Exception e) {
+                //SwingUtilities.invokeLater(() -> onError.accept(e));
+                e.printStackTrace();
+            }
+        });
+        //throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
    
     

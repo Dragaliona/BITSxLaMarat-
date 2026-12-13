@@ -4,6 +4,10 @@
  */
 package local.migmigbyte.bits.forms;
 
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import javax.swing.JOptionPane;
 import local.migmigbyte.bits.helpers.CxxComms;
 
 /**
@@ -13,13 +17,52 @@ import local.migmigbyte.bits.helpers.CxxComms;
 public class DialogAfegir extends javax.swing.JDialog {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(DialogAfegir.class.getName());
-
+    
     /**
      * Creates new form DialogAfegir
      */
     public DialogAfegir(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
+        
+        // Force fixed width on all text fields regardless of GroupLayout or macOS Aqua L&F
+        javax.swing.JTextField[] fields = {
+            txtIdentificador, txtDia, txtPes,
+            txtCVF, txtResp, txtDegulacio,
+            txtSubgrup, txtEdat
+        };
+
+        java.awt.Dimension size = new java.awt.Dimension(64, 23);
+        for (javax.swing.JTextField field : fields) {
+            field.setMinimumSize(size);
+            field.setPreferredSize(size);
+            field.setMaximumSize(size);
+        }
+        pack(); // Recalculates dialog layout with the new sizes
+    }
+    
+    public DialogAfegir(java.awt.Frame parent, boolean modal, boolean np) {
+        super(parent, modal);
+        initComponents();
+        isNewPatient = np;
+        panelNou.setVisible(isNewPatient);
+        
+        
+        // Force fixed width on all text fields regardless of GroupLayout or macOS Aqua L&F
+        javax.swing.JTextField[] fields = {
+            txtIdentificador, txtDia, txtPes,
+            txtCVF, txtResp, txtDegulacio,
+            txtSubgrup, txtEdat
+        };
+
+        java.awt.Dimension size = new java.awt.Dimension(64, 23);
+        for (javax.swing.JTextField field : fields) {
+            field.setMinimumSize(size);
+            field.setPreferredSize(size);
+            field.setMaximumSize(size);
+        }
+        pack(); // Recalculates dialog layout with the new sizes
+        
     }
 
     /**
@@ -31,47 +74,222 @@ public class DialogAfegir extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jButton1 = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        txtIdentificador = new javax.swing.JTextField();
+        txtDia = new javax.swing.JTextField();
+        txtPes = new javax.swing.JTextField();
+        txtCVF = new javax.swing.JTextField();
+        txtResp = new javax.swing.JTextField();
+        txtDegulacio = new javax.swing.JTextField();
+        btnAfegir = new javax.swing.JButton();
+        panelNou = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        comboSexe = new javax.swing.JComboBox<>();
+        txtEdat = new javax.swing.JTextField();
+        txtSubgrup = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Afegir vistia");
 
-        jLabel1.setText("Aquest es el diàleg per afegir dades!");
+        jLabel2.setText("Identificador");
 
-        jButton1.setText("Prova :)");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        jLabel3.setText("Dia");
+
+        jLabel7.setText("Pes");
+
+        jLabel8.setText("Capacitat vital forçada");
+
+        jLabel9.setText("Escala respiratòria");
+
+        jLabel10.setText("Degulació");
+
+        txtIdentificador.setMaximumSize(new java.awt.Dimension(64, 23));
+        txtIdentificador.setSize(new java.awt.Dimension(64, 23));
+        txtIdentificador.addActionListener(this::txtIdentificadorActionPerformed);
+
+        txtDia.setMaximumSize(new java.awt.Dimension(64, 23));
+        txtDia.setSize(new java.awt.Dimension(64, 23));
+
+        txtPes.setSize(new java.awt.Dimension(64, 23));
+
+        txtCVF.setSize(new java.awt.Dimension(64, 23));
+
+        txtResp.setSize(new java.awt.Dimension(64, 23));
+
+        txtDegulacio.setSize(new java.awt.Dimension(64, 23));
+
+        btnAfegir.setText("Afegir");
+        btnAfegir.addActionListener(this::btnAfegirActionPerformed);
+
+        jLabel5.setText("Edat");
+
+        jLabel6.setText("Sexe");
+
+        comboSexe.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Home", "Dona" }));
+
+        txtEdat.setSize(new java.awt.Dimension(64, 23));
+
+        txtSubgrup.setSize(new java.awt.Dimension(64, 23));
+
+        jLabel4.setText("Subgrup");
+
+        javax.swing.GroupLayout panelNouLayout = new javax.swing.GroupLayout(panelNou);
+        panelNou.setLayout(panelNouLayout);
+        panelNouLayout.setHorizontalGroup(
+            panelNouLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelNouLayout.createSequentialGroup()
+                .addGroup(panelNouLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelNouLayout.createSequentialGroup()
+                        .addComponent(txtSubgrup, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(91, 91, 91)
+                        .addComponent(txtEdat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(comboSexe, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(panelNouLayout.createSequentialGroup()
+                        .addComponent(jLabel4)
+                        .addGap(123, 123, 123)
+                        .addComponent(jLabel5)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel6)))
+                .addContainerGap())
+        );
+        panelNouLayout.setVerticalGroup(
+            panelNouLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(panelNouLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(panelNouLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(jLabel5)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(panelNouLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtSubgrup, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtEdat, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(comboSexe, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(12, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(99, 99, 99)
-                        .addComponent(jLabel1))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel8)
+                            .addComponent(txtCVF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(jLabel9)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 70, Short.MAX_VALUE)
+                                .addComponent(jLabel10)
+                                .addGap(15, 15, 15))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(27, 27, 27)
+                                .addComponent(txtResp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(txtDegulacio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(158, 158, 158)
-                        .addComponent(jButton1)))
-                .addContainerGap(86, Short.MAX_VALUE))
+                        .addComponent(txtIdentificador, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(94, 94, 94)
+                        .addComponent(txtDia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(txtPes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel2)
+                        .addGap(107, 107, 107)
+                        .addComponent(jLabel3)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel7))
+                    .addComponent(panelNou, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(156, 156, 156)
+                        .addComponent(btnAfegir)
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(138, 138, 138)
-                .addComponent(jLabel1)
-                .addGap(59, 59, 59)
-                .addComponent(jButton1)
-                .addContainerGap(63, Short.MAX_VALUE))
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel7))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtIdentificador, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDia, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtPes, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel9)
+                    .addComponent(jLabel10))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(txtCVF, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtResp, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtDegulacio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(13, 13, 13)
+                .addComponent(panelNou, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 78, Short.MAX_VALUE)
+                .addComponent(btnAfegir)
+                .addContainerGap())
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void txtIdentificadorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtIdentificadorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtIdentificadorActionPerformed
+
+    private void btnAfegirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAfegirActionPerformed
+        // TODO add your handling code here:
+        ArrayList<String> parameters = new ArrayList<>(List.of("../build/predictor", "./priors.txt", "patients_clean.csv"));
+        parameters.add(txtIdentificador.getText());
+        parameters.add(txtDia.getText());
+        parameters.add(txtCVF.getText());
+        parameters.add(txtResp.getText());
+        parameters.add(txtDegulacio.getText());
+        parameters.add(txtPes.getText());
+        parameters.add("1");    // Guarda a la base de dades
+        if (isNewPatient) {
+            parameters.add(txtSubgrup.getText());
+            parameters.add(txtEdat.getText());
+            parameters.add((comboSexe.getSelectedIndex() == 0 ? "Male" : "Female"));
+            CxxComms.getInstance().addNewPatient(parameters, success -> {
+                this.updatedResult = success;
+                JOptionPane.showMessageDialog(this, "S'ha afegit el nou pacient!", "Èxit!", JOptionPane.INFORMATION_MESSAGE);
+                dispose();
+            }, failure -> {
+                JOptionPane.showMessageDialog(this, "No s'ha pogut afegit el nou pacient...", "Fallada...", JOptionPane.ERROR_MESSAGE);
+                failure.printStackTrace();
+            });
+        } else {
+            CxxComms.getInstance().addNewData(parameters, success -> {
+                this.updatedResult = success;
+                JOptionPane.showMessageDialog(this, "S'ha afegit la visita!", "Èxit!", JOptionPane.INFORMATION_MESSAGE);
+                dispose();
+            }, failure -> {
+                JOptionPane.showMessageDialog(this, "No s'ha pogut afegit la visita...", "Fallada...", JOptionPane.ERROR_MESSAGE);
+                failure.printStackTrace();
+            });
+        }
         
-    }//GEN-LAST:event_jButton1ActionPerformed
+        
+    }//GEN-LAST:event_btnAfegirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -110,8 +328,33 @@ public class DialogAfegir extends javax.swing.JDialog {
         });
     }
 
+    private boolean isNewPatient;
+    private HashMap<String, String> updatedResult = null;
+    // Getter that FrameMain will call after this dialog closes
+    public HashMap<String, String> getUpdatedResult() {
+        return updatedResult;
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
+    private javax.swing.JButton btnAfegir;
+    private javax.swing.JComboBox<String> comboSexe;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel panelNou;
+    private javax.swing.JTextField txtCVF;
+    private javax.swing.JTextField txtDegulacio;
+    private javax.swing.JTextField txtDia;
+    private javax.swing.JTextField txtEdat;
+    private javax.swing.JTextField txtIdentificador;
+    private javax.swing.JTextField txtPes;
+    private javax.swing.JTextField txtResp;
+    private javax.swing.JTextField txtSubgrup;
     // End of variables declaration//GEN-END:variables
 }

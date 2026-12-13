@@ -5,6 +5,7 @@
 package local.migmigbyte.bits.forms;
 
 import java.awt.Color;
+import java.util.Map;
 import local.migmigbyte.bits.helpers.CxxComms;
 
 /**
@@ -21,39 +22,80 @@ public class FrameMain extends javax.swing.JFrame {
     public FrameMain() {
         initComponents();
         CxxComms.getInstance().fetchPatientData("DEMO_NOU", success -> {
-            StringBuilder sb = new StringBuilder();
-            success.forEach((key, val) -> {
+            updateUI(success);
+            
+        }, fail -> {
+        
+        
+        });
+    }
+    
+    
+    private void updateUI(Map<String, String> map) {
+        /*StringBuilder sb = new StringBuilder();
+            map.forEach((key, val) -> {
                 sb.append(key).append(": ").append(val).append("\n");
-            });
-            txtResumDia.setText(sb.toString());
-            Color color;
-            switch(success.getOrDefault("RESP_RISK", "UNKNOWN")) {
+            });*/
+            txtResumDia.setText(map.get("EXPLANATION"));
+            Color color = null;
+            switch(map.getOrDefault("RESP_RISK", "UNKNOWN")) {
                 case "GREEN" -> {
                     color = Color.GREEN;
                 }
                 
                 case "YELLOW" -> {
                     color = Color.YELLOW;
+                    txtVeredicte.setText("Dins de la finestra");
                 }
                 
                 case "RED" -> {
                     color = Color.RED;
+                    txtVeredicte.setText("Alt risc!");
                 }
                 
                 default -> {
                     color = Color.WHITE;
+                    txtVeredicte.setText("No s'ha pogut determinar");
+                }
+                
+                
+            }
+            
+            switch(map.getOrDefault("EAT_RISK", "UNKNOWN")) {
+                case "GREEN" -> {
+                    if (color == null && color != Color.YELLOW && color != Color.RED) {
+                        color = Color.GREEN;
+                        
+                    }
+                }
+                
+                case "YELLOW" -> {
+                    if (color == null && color != Color.RED) {
+                        color = Color.YELLOW;
+                        txtVeredicte.setText("Dins de la finestra");
+                    }
+                }
+                
+                case "RED" -> {
+                    if (color == null) {
+                        color = Color.RED;
+                        txtVeredicte.setText("Alt risc!");
+                        
+                    }
+                }
+                
+                default -> {
+                    if (color == null) {
+                        color = Color.WHITE;
+                        txtVeredicte.setText("No s'ha pogut determinar");
+                        
+                    }
                 }
                 
                 
             }
             
             txtVeredicte.setBackground(color);
-            
-            
-        }, fail -> {
-        
-        
-        });
     }
 
     /**
@@ -69,7 +111,7 @@ public class FrameMain extends javax.swing.JFrame {
         txtResumDia = new javax.swing.JTextArea();
         lblResum = new javax.swing.JLabel();
         btnIntrodueix = new javax.swing.JButton();
-        btnEstadistiques = new javax.swing.JButton();
+        btnNouPacient = new javax.swing.JButton();
         lblVeredicte = new javax.swing.JLabel();
         txtVeredicte = new javax.swing.JTextField();
         panelDate = new javax.swing.JPanel();
@@ -81,17 +123,19 @@ public class FrameMain extends javax.swing.JFrame {
 
         txtResumDia.setEditable(false);
         txtResumDia.setColumns(20);
+        txtResumDia.setLineWrap(true);
         txtResumDia.setRows(5);
+        txtResumDia.setWrapStyleWord(true);
         jScrollPane1.setViewportView(txtResumDia);
 
         lblResum.setText("Resum");
 
-        btnIntrodueix.setText("Introdueix");
+        btnIntrodueix.setText("Visita");
         btnIntrodueix.setPreferredSize(new java.awt.Dimension(110, 23));
         btnIntrodueix.addActionListener(this::btnIntrodueixActionPerformed);
 
-        btnEstadistiques.setText("Estadístiques");
-        btnEstadistiques.addActionListener(this::btnEstadistiquesActionPerformed);
+        btnNouPacient.setText("Nou pacient");
+        btnNouPacient.addActionListener(this::btnNouPacientActionPerformed);
 
         lblVeredicte.setText("Veredicte");
 
@@ -142,7 +186,7 @@ public class FrameMain extends javax.swing.JFrame {
                             .addGroup(layout.createSequentialGroup()
                                 .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnEstadistiques)
+                                .addComponent(btnNouPacient)
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addComponent(panelDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(lblResum))
@@ -164,7 +208,7 @@ public class FrameMain extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 163, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(btnEstadistiques)))
+                            .addComponent(btnNouPacient)))
                     .addComponent(jScrollPane1))
                 .addContainerGap())
         );
@@ -174,18 +218,30 @@ public class FrameMain extends javax.swing.JFrame {
 
     private void btnIntrodueixActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIntrodueixActionPerformed
         // TODO add your handling code here:
-        DialogAfegir afegir = new DialogAfegir(this, true);
+        DialogAfegir afegir = new DialogAfegir(this, true, false);
         afegir.setLocationRelativeTo(this);
         afegir.setVisible(true);
         
+        Map result = afegir.getUpdatedResult();
+        if (result != null && "OK".equals(result.get("STATUS"))) {
+            // Update your main Frame labels and charts directly with the returned map!
+            updateUI(result);
+        }
+        
     }//GEN-LAST:event_btnIntrodueixActionPerformed
 
-    private void btnEstadistiquesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEstadistiquesActionPerformed
+    private void btnNouPacientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNouPacientActionPerformed
         // TODO add your handling code here:
-        DialogEstadistiques estadistiques = new DialogEstadistiques(this, true);
-        estadistiques.setLocationRelativeTo(this);
-        estadistiques.setVisible(true);
-    }//GEN-LAST:event_btnEstadistiquesActionPerformed
+        DialogAfegir afegir = new DialogAfegir(this, true, true);
+        afegir.setLocationRelativeTo(this);
+        afegir.setVisible(true);
+        
+        Map result = afegir.getUpdatedResult();
+        if (result != null && "OK".equals(result.get("STATUS"))) {
+            // Update your main Frame labels and charts directly with the returned map!
+            updateUI(result);
+        }
+    }//GEN-LAST:event_btnNouPacientActionPerformed
 
     /**
      * @param args the command line arguments
@@ -213,8 +269,8 @@ public class FrameMain extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnEstadistiques;
     private javax.swing.JButton btnIntrodueix;
+    private javax.swing.JButton btnNouPacient;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblResum;
