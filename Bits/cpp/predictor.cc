@@ -24,7 +24,7 @@ struct PredResult {
 
 PredResult run_wls_shrinkage(const std::vector<Point>& pts, const Prior& prior,
                              double warn_thresh, double crit_thresh,
-                             double lambda = 0.002567, double k = 2.00, double z = 2.50) {
+                             double lambda = 0.000693, double k = 2.00, double z = 6.00) {
     PredResult res;
     if (pts.empty()) { res.risk = "UNKNOWN"; return res; }
 
