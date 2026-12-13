@@ -25,7 +25,7 @@ public class FrameMain extends javax.swing.JFrame {
     public FrameMain() {
         initComponents();
         java.awt.Dimension size = new java.awt.Dimension(128, 26);
-        txtID.setColumns(5); // Prevents Aqua L&F from collapsing empty txtIDs to 10px
+        txtID.setColumns(8); // Prevents Aqua L&F from collapsing empty txtIDs to 10px
         txtID.setMinimumSize(size);
         txtID.setPreferredSize(size);
         txtID.setMaximumSize(size);
@@ -108,7 +108,7 @@ public class FrameMain extends javax.swing.JFrame {
                 
                 
             }
-            System.out.println(map);
+            txtID.setText(map.get("SUBJECT_ID"));
             txtVeredicte.setBackground(color);
             if (map.get("STATUS").equals("OK")) PatientChartHelper.renderCombinedChart(panelCharts, map);
             this.pack();
@@ -143,7 +143,7 @@ public class FrameMain extends javax.swing.JFrame {
         lblResum.setText("Resum");
 
         btnIntrodueix.setText("Visita");
-        btnIntrodueix.setPreferredSize(new java.awt.Dimension(110, 23));
+        btnIntrodueix.setPreferredSize(new java.awt.Dimension(100, 23));
         btnIntrodueix.addActionListener(this::btnIntrodueixActionPerformed);
 
         btnNouPacient.setText("Nou pacient");
@@ -152,9 +152,8 @@ public class FrameMain extends javax.swing.JFrame {
         lblVeredicte.setText("Veredicte");
 
         txtVeredicte.setEditable(false);
-        txtVeredicte.setBackground(new java.awt.Color(50, 242, 50));
+        txtVeredicte.setBackground(new java.awt.Color(255, 255, 255));
         txtVeredicte.setHorizontalAlignment(javax.swing.JTextField.CENTER);
-        txtVeredicte.setText("Tot correcte!");
 
         lblDate.setText("Finestra");
 
@@ -226,7 +225,7 @@ public class FrameMain extends javax.swing.JFrame {
                                             .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                             .addComponent(btnNouPacient))))
-                                .addGap(0, 10, Short.MAX_VALUE))))
+                                .addGap(0, 20, Short.MAX_VALUE))))
                     .addComponent(lblResum))
                 .addContainerGap())
         );
