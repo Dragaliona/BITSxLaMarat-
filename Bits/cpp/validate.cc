@@ -1,3 +1,4 @@
+//@author Paula Lage Capella
 #include <iostream>
 #include <fstream>
 #include <sstream>
