@@ -4,9 +4,12 @@
  */
 package local.migmigbyte.bits.forms;
 
+import local.migmigbyte.bits.helpers.PatientChartHelper;
 import java.awt.Color;
 import java.util.Map;
 import local.migmigbyte.bits.helpers.CxxComms;
+import org.knowm.xchart.XChartPanel;
+import org.knowm.xchart.XYChart;
 
 /**
  *
@@ -36,7 +39,6 @@ public class FrameMain extends javax.swing.JFrame {
             map.forEach((key, val) -> {
                 sb.append(key).append(": ").append(val).append("\n");
             });*/
-            txtResumDia.setText(map.get("EXPLANATION"));
             Color color = null;
             switch(map.getOrDefault("RESP_RISK", "UNKNOWN")) {
                 case "GREEN" -> {
@@ -96,6 +98,9 @@ public class FrameMain extends javax.swing.JFrame {
             }
             
             txtVeredicte.setBackground(color);
+            PatientChartHelper.renderCombinedChart(panelCharts, map);
+            this.pack();
+            
     }
 
     /**
@@ -107,8 +112,6 @@ public class FrameMain extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtResumDia = new javax.swing.JTextArea();
         lblResum = new javax.swing.JLabel();
         btnIntrodueix = new javax.swing.JButton();
         btnNouPacient = new javax.swing.JButton();
@@ -117,16 +120,10 @@ public class FrameMain extends javax.swing.JFrame {
         panelDate = new javax.swing.JPanel();
         lblDate = new javax.swing.JLabel();
         lblTxtDate = new javax.swing.JLabel();
+        panelCharts = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("BitsxLaMarató");
-
-        txtResumDia.setEditable(false);
-        txtResumDia.setColumns(20);
-        txtResumDia.setLineWrap(true);
-        txtResumDia.setRows(5);
-        txtResumDia.setWrapStyleWord(true);
-        jScrollPane1.setViewportView(txtResumDia);
 
         lblResum.setText("Resum");
 
@@ -168,6 +165,17 @@ public class FrameMain extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
+        javax.swing.GroupLayout panelChartsLayout = new javax.swing.GroupLayout(panelCharts);
+        panelCharts.setLayout(panelChartsLayout);
+        panelChartsLayout.setHorizontalGroup(
+            panelChartsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 234, Short.MAX_VALUE)
+        );
+        panelChartsLayout.setVerticalGroup(
+            panelChartsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 0, Short.MAX_VALUE)
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -176,7 +184,7 @@ public class FrameMain extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(panelCharts, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
@@ -187,7 +195,7 @@ public class FrameMain extends javax.swing.JFrame {
                                 .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(btnNouPacient)
-                                .addGap(0, 0, Short.MAX_VALUE))
+                                .addGap(0, 10, Short.MAX_VALUE))
                             .addComponent(panelDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                     .addComponent(lblResum))
                 .addContainerGap())
@@ -198,7 +206,7 @@ public class FrameMain extends javax.swing.JFrame {
                 .addContainerGap()
                 .addComponent(lblResum)
                 .addGap(2, 2, 2)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(lblVeredicte)
@@ -209,7 +217,7 @@ public class FrameMain extends javax.swing.JFrame {
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnNouPacient)))
-                    .addComponent(jScrollPane1))
+                    .addComponent(panelCharts, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap())
         );
 
@@ -271,13 +279,12 @@ public class FrameMain extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnIntrodueix;
     private javax.swing.JButton btnNouPacient;
-    private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblResum;
     private javax.swing.JLabel lblTxtDate;
     private javax.swing.JLabel lblVeredicte;
+    private javax.swing.JPanel panelCharts;
     private javax.swing.JPanel panelDate;
-    private javax.swing.JTextArea txtResumDia;
     private javax.swing.JTextField txtVeredicte;
     // End of variables declaration//GEN-END:variables
 }
