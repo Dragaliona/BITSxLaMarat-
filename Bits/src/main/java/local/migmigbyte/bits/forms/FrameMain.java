@@ -24,13 +24,15 @@ public class FrameMain extends javax.swing.JFrame {
      */
     public FrameMain() {
         initComponents();
-        CxxComms.getInstance().fetchPatientData("DEMO_NOU", success -> {
-            updateUI(success);
-            
-        }, fail -> {
+        java.awt.Dimension size = new java.awt.Dimension(128, 26);
+        txtID.setColumns(5); // Prevents Aqua L&F from collapsing empty txtIDs to 10px
+        txtID.setMinimumSize(size);
+        txtID.setPreferredSize(size);
+        txtID.setMaximumSize(size);
+        panelDate.setVisible(false);
         
         
-        });
+        
     }
     
     
@@ -62,7 +64,7 @@ public class FrameMain extends javax.swing.JFrame {
                 
                 default -> {
                     color = Color.WHITE;
-                    txtVeredicte.setText("No s'ha pogut determinar");
+                    txtVeredicte.setText("No trobat");
                     panelDate.setVisible(false);
                 }
                 
@@ -87,7 +89,7 @@ public class FrameMain extends javax.swing.JFrame {
                 }
                 
                 case "RED" -> {
-                    if (color == null) {
+                    if (color == null || color != Color.RED) {
                         color = Color.RED;
                         txtVeredicte.setText("Alt risc!");
                         lblTxtDate.setText("Massa tard!");
@@ -99,16 +101,16 @@ public class FrameMain extends javax.swing.JFrame {
                 default -> {
                     if (color == null) {
                         color = Color.WHITE;
-                        txtVeredicte.setText("No s'ha pogut determinar");
+                        txtVeredicte.setText("No trobat");
                         
                     }
                 }
                 
                 
             }
-            
+            System.out.println(map);
             txtVeredicte.setBackground(color);
-            PatientChartHelper.renderCombinedChart(panelCharts, map);
+            if (map.get("STATUS").equals("OK")) PatientChartHelper.renderCombinedChart(panelCharts, map);
             this.pack();
             
     }
@@ -131,6 +133,9 @@ public class FrameMain extends javax.swing.JFrame {
         lblDate = new javax.swing.JLabel();
         lblTxtDate = new javax.swing.JLabel();
         panelCharts = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtID = new javax.swing.JTextField();
+        btnBuscar = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("BitsxLaMarató");
@@ -188,6 +193,11 @@ public class FrameMain extends javax.swing.JFrame {
             .addGap(0, 0, Short.MAX_VALUE)
         );
 
+        jLabel1.setText("Identificador");
+
+        btnBuscar.setText("Buscar");
+        btnBuscar.addActionListener(this::btnBuscarActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -203,12 +213,20 @@ public class FrameMain extends javax.swing.JFrame {
                                 .addComponent(lblVeredicte)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                                 .addComponent(txtVeredicte))
+                            .addComponent(panelDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnNouPacient)
-                                .addGap(0, 10, Short.MAX_VALUE))
-                            .addComponent(panelDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jLabel1)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(btnBuscar))
+                                        .addGroup(layout.createSequentialGroup()
+                                            .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                            .addComponent(btnNouPacient))))
+                                .addGap(0, 10, Short.MAX_VALUE))))
                     .addComponent(lblResum))
                 .addContainerGap())
         );
@@ -225,7 +243,13 @@ public class FrameMain extends javax.swing.JFrame {
                             .addComponent(txtVeredicte, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(31, 31, 31)
                         .addComponent(panelDate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 163, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnBuscar))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 99, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnIntrodueix, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(btnNouPacient)))
@@ -263,6 +287,17 @@ public class FrameMain extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnNouPacientActionPerformed
 
+    private void btnBuscarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarActionPerformed
+        System.out.println(txtID.getText());
+        CxxComms.getInstance().fetchPatientData(txtID.getText(), success -> {
+            updateUI(success);
+            
+        }, fail -> {
+        
+        
+        });
+    }//GEN-LAST:event_btnBuscarActionPerformed
+
     /**
      * @param args the command line arguments
      */
@@ -289,14 +324,17 @@ public class FrameMain extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBuscar;
     private javax.swing.JButton btnIntrodueix;
     private javax.swing.JButton btnNouPacient;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblDate;
     private javax.swing.JLabel lblResum;
     private javax.swing.JLabel lblTxtDate;
     private javax.swing.JLabel lblVeredicte;
     private javax.swing.JPanel panelCharts;
     private javax.swing.JPanel panelDate;
+    private javax.swing.JTextField txtID;
     private javax.swing.JTextField txtVeredicte;
     // End of variables declaration//GEN-END:variables
 }

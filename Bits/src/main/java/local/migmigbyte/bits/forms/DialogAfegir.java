@@ -32,12 +32,13 @@ public class DialogAfegir extends javax.swing.JDialog {
             txtSubgrup, txtEdat
         };
 
-        java.awt.Dimension size = new java.awt.Dimension(64, 23);
+        java.awt.Dimension size = new java.awt.Dimension(64, 26);
         for (javax.swing.JTextField field : fields) {
             field.setMinimumSize(size);
             field.setPreferredSize(size);
             field.setMaximumSize(size);
         }
+        panelNou.revalidate();
         pack(); // Recalculates dialog layout with the new sizes
     }
     
@@ -45,24 +46,27 @@ public class DialogAfegir extends javax.swing.JDialog {
         super(parent, modal);
         initComponents();
         isNewPatient = np;
+        setTitle(isNewPatient ? "Nou pacient" : "Afegir visita");
         panelNou.setVisible(isNewPatient);
-        
-        
-        // Force fixed width on all text fields regardless of GroupLayout or macOS Aqua L&F
+
         javax.swing.JTextField[] fields = {
             txtIdentificador, txtDia, txtPes,
             txtCVF, txtResp, txtDegulacio,
             txtSubgrup, txtEdat
         };
 
-        java.awt.Dimension size = new java.awt.Dimension(64, 23);
+        java.awt.Dimension size = new java.awt.Dimension(64, 26);
         for (javax.swing.JTextField field : fields) {
+            field.setColumns(5); // Prevents Aqua L&F from collapsing empty fields to 10px
             field.setMinimumSize(size);
             field.setPreferredSize(size);
             field.setMaximumSize(size);
         }
-        pack(); // Recalculates dialog layout with the new sizes
-        
+
+        // Force GroupLayout to clear cached 10px measurements on both containers
+        ((java.awt.LayoutManager2) panelNou.getLayout()).invalidateLayout(panelNou);
+        ((java.awt.LayoutManager2) getContentPane().getLayout()).invalidateLayout(getContentPane());
+        pack();
     }
 
     /**
