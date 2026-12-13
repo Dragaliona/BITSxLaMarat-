@@ -43,21 +43,27 @@ public class FrameMain extends javax.swing.JFrame {
             switch(map.getOrDefault("RESP_RISK", "UNKNOWN")) {
                 case "GREEN" -> {
                     color = Color.GREEN;
+                    panelDate.setVisible(false);
                 }
                 
                 case "YELLOW" -> {
                     color = Color.YELLOW;
                     txtVeredicte.setText("Dins de la finestra");
+                    lblTxtDate.setText("<90 dies");
+                    panelDate.setVisible(true);
                 }
                 
                 case "RED" -> {
                     color = Color.RED;
                     txtVeredicte.setText("Alt risc!");
+                    lblTxtDate.setText("Massa tard!");
+                    panelDate.setVisible(true);
                 }
                 
                 default -> {
                     color = Color.WHITE;
                     txtVeredicte.setText("No s'ha pogut determinar");
+                    panelDate.setVisible(false);
                 }
                 
                 
@@ -67,7 +73,7 @@ public class FrameMain extends javax.swing.JFrame {
                 case "GREEN" -> {
                     if (color == null && color != Color.YELLOW && color != Color.RED) {
                         color = Color.GREEN;
-                        
+                        panelDate.setVisible(false);
                     }
                 }
                 
@@ -75,6 +81,8 @@ public class FrameMain extends javax.swing.JFrame {
                     if (color == null && color != Color.RED) {
                         color = Color.YELLOW;
                         txtVeredicte.setText("Dins de la finestra");
+                        lblTxtDate.setText("<90 dies");
+                        panelDate.setVisible(true);
                     }
                 }
                 
@@ -82,6 +90,8 @@ public class FrameMain extends javax.swing.JFrame {
                     if (color == null) {
                         color = Color.RED;
                         txtVeredicte.setText("Alt risc!");
+                        lblTxtDate.setText("Massa tard!");
+                        panelDate.setVisible(true);
                         
                     }
                 }
@@ -143,7 +153,7 @@ public class FrameMain extends javax.swing.JFrame {
 
         lblDate.setText("Finestra");
 
-        lblTxtDate.setText("10-10-2027 al 12-11-2027");
+        lblTxtDate.setText("Placeholder :)");
 
         javax.swing.GroupLayout panelDateLayout = new javax.swing.GroupLayout(panelDate);
         panelDate.setLayout(panelDateLayout);
@@ -159,10 +169,12 @@ public class FrameMain extends javax.swing.JFrame {
             panelDateLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(panelDateLayout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(panelDateLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblDate)
-                    .addComponent(lblTxtDate))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(panelDateLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelDateLayout.createSequentialGroup()
+                        .addComponent(lblDate)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(lblTxtDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout panelChartsLayout = new javax.swing.GroupLayout(panelCharts);
