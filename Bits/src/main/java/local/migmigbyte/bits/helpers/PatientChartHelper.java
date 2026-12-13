@@ -25,7 +25,7 @@ public class PatientChartHelper {
                 .width(580)
                 .height(350)
                 .title("Evolució Clínica (Respiratòria vs. Deglució)")
-                .xAxisTitle("Dies respecte a l'última visita")
+                .xAxisTitle("Dies des de l'última visita")
                 .yAxisTitle("Índex (%)")
                 .build();
 

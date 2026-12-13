@@ -44,6 +44,7 @@ public class FrameMain extends javax.swing.JFrame {
             Color color = null;
             switch(map.getOrDefault("RESP_RISK", "UNKNOWN")) {
                 case "GREEN" -> {
+                    txtVeredicte.setText("Fora de perill!");
                     color = Color.GREEN;
                     panelDate.setVisible(false);
                 }
@@ -74,6 +75,7 @@ public class FrameMain extends javax.swing.JFrame {
             switch(map.getOrDefault("EAT_RISK", "UNKNOWN")) {
                 case "GREEN" -> {
                     if (color == null && color != Color.YELLOW && color != Color.RED) {
+                        txtVeredicte.setText("Fora de perill!");
                         color = Color.GREEN;
                         panelDate.setVisible(false);
                     }
