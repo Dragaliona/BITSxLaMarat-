@@ -159,8 +159,6 @@ public class FrameMain extends javax.swing.JFrame {
 
         lblDate.setText("Finestra");
 
-        lblTxtDate.setText("Placeholder :)");
-
         javax.swing.GroupLayout panelDateLayout = new javax.swing.GroupLayout(panelDate);
         panelDate.setLayout(panelDateLayout);
         panelDateLayout.setHorizontalGroup(

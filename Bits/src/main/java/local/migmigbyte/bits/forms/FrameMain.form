@@ -172,9 +172,6 @@
           </Properties>
         </Component>
         <Component class="javax.swing.JLabel" name="lblTxtDate">
-          <Properties>
-            <Property name="text" type="java.lang.String" value="Placeholder :)"/>
-          </Properties>
         </Component>
       </SubComponents>
     </Container>
